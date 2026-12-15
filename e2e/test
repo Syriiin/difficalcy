@@ -7,7 +7,7 @@ hosts=("$DIFFICALCY_HOST" "$DIFFICALCY_FULL_HOST")
 
 fetch() {
   echo "${*//$API/}" >> "$OUT"
-  curl --fail --silent --show-error "$@" | jq >> "$OUT"
+  curl --fail --silent --show-error "$@" | sed -r 's/[0-9]*\.[0-9]*\.[0-9]*\.[0-9]*/VERSION/g' | jq >> "$OUT"
 }
 
 outputs=()
